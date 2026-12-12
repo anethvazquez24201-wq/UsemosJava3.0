@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mi Horario Escolar</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ecc095;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .menu button {
+      margin: 5px;
+      padding: 10px 15px;
+      font-size: 16px;
+      font-weight: bold;
+      background: #c17d39;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #materias {
+      background-color: white;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 400px;
+      margin: auto;
+      color: #1f96d8;
+    }
+
+    li {
+      padding: 8px;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Mi Horario Escolar</h1>
+  <p>Selecciona un día para consultar tus materias</p>
+
+  <div class="menu">
+    <button onclick="mostrarFor()">Lunes</button>
+    <button onclick="mostrarWhile()">Martes</button>
+    <button onclick="mostrarDoWhile()">Miércoles</button>
+    <button onclick="mostrarDia('Jueves')">Jueves</button>
+    <button onclick="mostrarDia('Viernes')">Viernes</button>
+  </div>
+
+  <div id="materias">
+    <h2>¡Bienvenido!</h2>
+    <p>Selecciona un día de la semana.</p>
+  </div>
+
+  <button onclick="anterior()">← Anterior</button>
+  <button onclick="siguiente()">Siguiente →</button>
+
+  <script>
+
+    let horario = {
+      Lunes: ["Matemáticas", "Inglés", "Biología", "Historia"],
+      Martes: ["Programación", "Física", "Inglés", "Educación Física"],
+      Miércoles: ["Química", "Matemáticas", "Literatura", "Programación"],
+      Jueves: ["Historia", "Biología", "Física", "Inglés"],
+      Viernes: ["Programación", "Matemáticas", "Química", "Tutoría"]
+    };
+
+
+    function mostrarFor() {
+      let lista = "<h2>Lunes</h2><ul>";
+
+      for (let i = 0; i < horario.Lunes.length; i++) {
+        lista += "<li>" + horario.Lunes[i] + "</li>";
+      }
+
+      lista += "</ul>";
+      document.getElementById("materias").innerHTML = lista;
+    }
+
+
+    function mostrarWhile() {
+      let lista = "<h2>Martes</h2><ul>";
+      let i = 0;
+
+      while (i < horario.Martes.length) {
+        lista += "<li>" + horario.Martes[i] + "</li>";
+        i++;
+      }
+
+      lista += "</ul>";
+      document.getElementById("materias").innerHTML = lista;
+    }
+
+
+    function mostrarDoWhile() {
+      let lista = "<h2>Miércoles</h2><ul>";
+      let i = 0;
+
+      do {
+        lista += "<li>" + horario.Miércoles[i] + "</li>";
+        i++;
+      } while (i < horario.Miércoles.length);
+
+      lista += "</ul>";
+      document.getElementById("materias").innerHTML = lista;
+    }
+
+
+    function mostrarDia(dia) {
+      let lista = "<h2>" + dia + "</h2><ul>";
+
+      for (let materia of horario[dia]) {
+        lista += "<li>" + materia + "</li>";
+      }
+
+      lista += "</ul>";
+      document.getElementById("materias").innerHTML = lista;
+    }
+
+    function anterior() {
+      window.location.href = "juego2.html";
+    }
+
+    function siguiente() {
+      window.location.href = "menu.html";
+    }
+  </script>
+
+</body>
+</html>
